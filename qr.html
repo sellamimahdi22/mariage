@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR code mariage</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>body{font-family:Georgia,serif;text-align:center;margin:20px;color:#3b2f2a}input{width:90%;max-width:420px;padding:10px;margin:4px}button{padding:10px 20px}
+#carte{max-width:360px;margin:20px auto;border:3px double #a8823c;padding:24px}#qr{display:flex;justify-content:center;margin:20px}
+@media print{.outil{display:none}}</style></head><body>
+<div class="outil"><input id="url" placeholder="https://votre-site/ (adresse de la page invités)"><br><input id="noms" placeholder="Prénoms des mariés"><br>
+<button onclick="creer()">Créer le QR code</button> <button onclick="print()">Imprimer</button></div>
+<div id="carte"><h2 id="t">Notre mariage</h2><div id="qr"></div><p>Scannez pour partager vos photos, vidéos et vœux 💛</p></div>
+<script>
+function creer(){const u=document.getElementById('url').value.trim();if(!u)return alert("Collez d'abord l'adresse du site");
+document.getElementById('t').textContent=document.getElementById('noms').value||'Notre mariage';
+const q=document.getElementById('qr');q.innerHTML='';new QRCode(q,{text:u,width:240,height:240,correctLevel:QRCode.CorrectLevel.M});}
+</script></body></html>
